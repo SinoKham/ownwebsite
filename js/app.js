@@ -1,4 +1,4 @@
-// ========== ГЛАВНЫЙ МОДУЛЬ ПРИЛОЖЕНИЯ (ES MODULES) ==========
+//ГЛАВНЫЙ МОДУЛЬ ПРИЛОЖЕНИЯ (ES MODULES)
 
 import { BasePage } from './pages/BasePage.js';
 import { ProjectCardList } from './components/ProjectCard.js';

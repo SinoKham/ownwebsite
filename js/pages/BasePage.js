@@ -1,4 +1,4 @@
-// ========== БАЗА ДЛЯ ВСЕХ СТРАНИЦ (POM) ==========
+//БАЗА ДЛЯ ВСЕХ СТРАНИЦ (POM)
 
 export class BasePage {
     constructor(pageName) {

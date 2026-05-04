@@ -1,4 +1,4 @@
-// ========== КОНСТАНТЫ И ДАННЫЕ САЙТА ==========
+// КОНСТАНТЫ И ДАННЫЕ САЙТА
 
 export const siteInfo = {
     author: 'Сино Хамраев',
@@ -13,25 +13,25 @@ export const skills = [
     {
         name: 'HTML5',
         level: 2,
-        experience: '1 неделя',
+        experience: '6 месяцев',
         category: 'Frontend'
     },
     {
         name: 'CSS3',
         level: 1,
-        experience: 'только начинаю',
+        experience: '6 месяцев',
         category: 'Frontend'
     },
     {
         name: 'JavaScript',
         level: 1,
-        experience: 'ещё даже не открывал',
+        experience: '6 месяцев',
         category: 'Frontend'
     },
     {
         name: 'Python',
         level: 2,
-        experience: '1 год, но уже всё позабыл',
+        experience: '1 год',
         category: 'Backend'
     },
     {
@@ -43,7 +43,7 @@ export const skills = [
     {
         name: 'React',
         level: 1,
-        experience: 'не открывал',
+        experience: 'изучаю',
         category: 'Frontend'
     }
 ];
@@ -64,7 +64,7 @@ export const projects = [
         year: 2025,
         details: 'Сложение, вычитание, умножение, деление с интерфейсом кнопок.',
         technologies: ['JavaScript', 'HTML5', 'CSS3'],
-        status: 'В процессе разработки'
+        status: 'создан'
     },
     {
         id: 3,
@@ -82,7 +82,7 @@ export const projects = [
         year: 2025,
         details: 'Поддержка основных мировых валют с актуальными курсами.',
         technologies: ['JavaScript', 'API', 'Fetch'],
-        status: 'В разработке'
+        status: 'создан'
     },
     {
         id: 5,
@@ -106,11 +106,11 @@ export const projects = [
 
 export const goals = [
     'Выучить JavaScript на продвинутый уровень',
-    'Создать 3 полноценных проекта',
+    'Создать 5 полноценных проекта',
     'Найти работу веб-разработчиком',
-    'Выучить английский до уровня Intermediate',
+    'Выучить английский до уровня Upper-Intermediate',
     'Освоить фреймворк React',
-    'Написать свой первый пет-проект'
+    'Наполнить портфолио пет проектами'
 ];
 
 export const softSkills = [
@@ -139,8 +139,8 @@ export const courseTable = [
         course: 'JavaScript Fundamentals',
         provider: 'Codecademy',
         duration: '10 часов',
-        status: 'В процессе',
-        rating: 4
+        status: 'Завершен',
+        rating: 5
     },
     {
         course: 'React for Beginners',

@@ -1,6 +1,4 @@
-// ========== ЛАБА 3: ОСНОВНОЙ ФАЙЛ JAVASCRIPT ==========
-
-// ========== ПЕРЕМЕННЫЕ И ТИПЫ ДАННЫХ ==========
+//ПЕРЕМЕННЫЕ И ТИПЫ ДАННЫХ
 const siteData = {
     name: 'Сино',
     age: 19,
@@ -12,7 +10,7 @@ const siteData = {
 let visitCount = localStorage.getItem('visitCount') ? parseInt(localStorage.getItem('visitCount')) : 0;
 let sessionStartTime = Date.now();
 
-// ========== СЧЁТЧИК ПОСЕЩЕНИЙ ==========
+//счетчик посещений
 function initVisitCounter() {
     visitCount++;
     localStorage.setItem('visitCount', visitCount);
@@ -50,7 +48,7 @@ function initVisitCounter() {
     });
 }
 
-// ========== ПРИВЕТСТВИЕ ПО ВРЕМЕНИ СУТОК ==========
+//ПРИВЕТСТВИЕ ПО ВРЕМЕНИ СУТОК
 function showGreeting() {
     const hour = new Date().getHours();
     let greeting = '';
@@ -89,7 +87,7 @@ function showGreeting() {
     }
 }
 
-// ========== ПРОСТОЙ КАЛЬКУЛЯТОР ==========
+// ПРОСТОЙ КАЛЬКУЛЯТОР
 class Calculator {
     constructor() {
         this.display = '';
@@ -149,7 +147,7 @@ class Calculator {
 
 const calculator = new Calculator();
 
-// ========== КОНВЕРТЕР ВАЛЮТ ==========
+//КОНВЕРТЕР ВАЛЮТ
 const exchangeRates = {
     'USD': 1,
     'RUB': 90,
@@ -195,7 +193,7 @@ function validateDate(dateString) {
     return selectedDate >= today;
 }
 
-// ========== ИНИЦИАЛИЗАЦИЯ СТРАНИЦЫ ==========
+//ИНИЦИАЛИЗАЦИЯ СТРАНИЦЫ
 document.addEventListener('DOMContentLoaded', () => {
     initVisitCounter();
     showGreeting();
@@ -203,7 +201,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initContactForm();
 });
 
-// ========== КАЛЬКУЛЯТОР НА СТРАНИЦЕ НАВЫКОВ ==========
+//КАЛЬКУЛЯТОР НА СТРАНИЦЕ НАВЫКОВ
 function initSkillsCalculator() {
     const skillsSection = document.querySelector('.skills-table');
     if (!skillsSection) return;
@@ -285,7 +283,7 @@ function updateCalcDisplay() {
     }
 }
 
-// ========== РАСШИРЕННАЯ ФОРМА ОБРАТНОЙ СВЯЗИ ==========
+// РАСШИРЕННАЯ ФОРМА ОБРАТНОЙ СВЯЗИ
 function initContactForm() {
     const contactsPage = document.querySelector('main');
     if (!contactsPage || !contactsPage.querySelector('form')) return;
@@ -417,7 +415,7 @@ function initContactForm() {
     });
 }
 
-// ========== МОДАЛЬНОЕ ОКНО ==========
+//МОДАЛЬНОЕ ОКНО
 function showSuccessModal() {
     const modal = document.createElement('div');
     modal.id = 'success-modal';
@@ -462,7 +460,7 @@ function showSuccessModal() {
     document.body.appendChild(modal);
 }
 
-// ========== КОНВЕРТЕР ВАЛЮТ (НА СТРАНИЦЕ) ==========
+//КОНВЕРТЕР ВАЛЮТ (НА СТРАНИЦЕ)
 function initCurrencyConverter() {
     const aboutSection = document.querySelector('main');
     if (!aboutSection) return;

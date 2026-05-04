@@ -55,14 +55,14 @@ body[data-theme="light"]::after {
     color: var(--bg-dark);
 }
 
-/* ========== УНИВЕРСАЛЬНЫЙ СЕЛЕКТОР (обнуляем всё) ========== */
+/* УНИВЕРСАЛЬНЫЙ СЕЛЕКТОР (обнуляем всё)  */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;         /* Чтобы ширина считалась с padding'ом */
 }
 
-/* ========== СЕЛЕКТОР ТЕГА ДЛЯ BODY ========== */
+/*  СЕЛЕКТОР ТЕГА ДЛЯ BODY  */
 body {
     /* Шрифты */
     font-family: 'Courier New', monospace;  /* Стильный моноширинный шрифт */
@@ -82,7 +82,7 @@ body {
     position: relative;
 }
 
-/* ========== ПСЕВДОЭЛЕМЕНТ - ЭФФЕКТ СТАРОГО ТЕЛЕВИЗОРА ========== */
+/* ПСЕВДОЭЛЕМЕНТ - ЭФФЕКТ СТАРОГО ТЕЛЕВИЗОРА */
 body::after {
     content: "";
     position: fixed;
@@ -102,7 +102,7 @@ body::after {
     z-index: 1;
 }
 
-/* ========== СЕЛЕКТОР ТЕГА ДЛЯ HEADER ========== */
+/* СЕЛЕКТОР ТЕГА ДЛЯ HEADER  */
 header {
     background: var(--header-bg);
     border-bottom: 2px solid var(--primary-green);
@@ -117,7 +117,7 @@ header {
     padding: 10px var(--spacing-md);
 }
 
-/* ========== НАВИГАЦИЯ ========== */
+/* НАВИГАЦИЯ */
 nav ul {
     list-style: none;
     display: flex;

@@ -1,4 +1,4 @@
-// ========== КОМПОНЕНТ ДЛЯ ТАБЛИЦ ==========
+//КОМПОНЕНТ ДЛЯ ТАБЛИЦ
 
 export class DataTable {
     constructor(data = [], columns = []) {
