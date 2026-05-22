@@ -106,7 +106,6 @@
     <script src="theme.js"></script>
     <script type="module" src="js/app.js"></script>
     <script>
-        // Курсы валют
         const exchangeRates = {
             'USD': 1,
             'RUB': 80,
@@ -127,7 +126,6 @@
             document.getElementById('converter-result').textContent = `${amount} ${from} = ${result} ${to}`;
         }
         
-        // Конвертировать при изменении значений
         document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('converter-amount').addEventListener('change', performCurrencyConversion);
             document.getElementById('converter-from').addEventListener('change', performCurrencyConversion);

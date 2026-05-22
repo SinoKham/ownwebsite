@@ -12,11 +12,17 @@ export class AboutPage extends BasePage {
     }
 
     initCurrencyConverter() {
-        const main = document.querySelector('main');
-        if (main) {
-            const converter = new CurrencyConverter();
-            converter.mount(main);
+               if (document.querySelector('main #currency-converter')) {
+            return;
         }
+        const main = document.querySelector('main');
+        if (!main) return;
+
+        const widgetHost = document.createElement('div');
+        main.appendChild(widgetHost);
+
+        const converter = new CurrencyConverter();
+        converter.mount(widgetHost);
     }
 }
 

@@ -7,6 +7,14 @@ export class Calculator {
     }
 
     add(num) {
+        if (this.shouldResetDisplay) {
+            this.display = '';
+            this.shouldResetDisplay = false;
+        }
+
+        if (num === '.' && this.display.includes('.')) {
+            return this;
+        }
         this.display += num;
         return this;
     }
@@ -15,6 +23,7 @@ export class Calculator {
         this.display = '';
         this.result = 0;
         this.operation = null;
+        this.shouldResetDisplay = false;
         return this;
     }
 
@@ -23,13 +32,14 @@ export class Calculator {
 
         if (this.operation !== null && !this.shouldResetDisplay) {
             this.result = this.performOperation(this.result, current, this.operation);
-        } else {
+        } else if (this.operation === null) {
             this.result = current;
         }
 
-        this.display = this.result;
+        
         this.operation = op;
         this.shouldResetDisplay = true;
+        this.display = String(this.result);
         return this;
     }
 

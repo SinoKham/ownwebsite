@@ -24,9 +24,10 @@ export class Greeting {
                 position: absolute;
                 left: 50%;
                 transform: translateX(-50%);
-                top: 10px;
+                bottom: -22px;
                 font-size: 14px;
                 color: var(--primary-green);
+                white-space: nowrap;
             ">${this.getGreeting()}</div>
         `;
     }
