@@ -1,67 +1,124 @@
-//ГЛАВНЫЙ МОДУЛЬ ПРИЛОЖЕНИЯ (ES MODULES)
-
 import { BasePage } from './pages/BasePage.js';
 import { ProjectCardList } from './components/ProjectCard.js';
 import { DataTable } from './components/DataTable.js';
 import { siteInfo, skills, projects, courseTable } from './data/constants.js';
-import { arrayUtils, validators, domUtils, dateUtils } from './utils/helpers.js';
+import { arrayUtils, validators, domUtils } from './utils/helpers.js';
 
-/**
- * Основной класс приложения
- */
 class App {
     constructor() {
-        this.currentPage = null;
-        this.projects = projects;
-        this.skills = skills;
-        this.courseTable = courseTable;
-        this.visitCount = parseInt(localStorage.getItem('visitCount') || '0');
-        this.sessionStartTime = Date.now();
+        this.data = {
+            skills,
+            projects,
+            courseTable
+        };
     }
-    
-    /**
-     * Инициализировать приложение
-     */
-    init() {
-        console.log('🚀 Приложение инициализировано');
-        
-        // Инициализируем базовую страницу
-        this.currentPage = new BasePage('Main');
-        this.currentPage.init();
-        
-        // Инициализируем компоненты
-        this.initComponents();
-        this.setupEventListeners();
-        this.updateVisitStats();
-        this.showGreeting();
+
+    async init() {
+        await this.loadPortfolioData();
     }
-    
-    /**
-     * Инициализировать компоненты страницы
-     */
-    initComponents() {
-        // Компонент проектов
-        this.initProjectsComponent();
-        
-        // Компонент таблицы курсов
-        this.initCoursesTable();
-        
-        // Компонент калькулятора
-        this.initCalculator();
-        
-        // Компонент конвертера валют
-        this.initCurrencyConverter();
+
+    async loadPortfolioData() {
+        try {
+            const skillsData = await this.fetchData('./data/skills.json')
+                .catch(() => this.data.skills);
+            const projectsData = await this.fetchData('./data/projects.json')
+                .catch(() => this.data.projects);
+            const courseData = await this.fetchData('./data/courses.json')
+                .catch(() => this.data.courseTable);
+
+            this.renderProjectsSection(projectsData);
+            this.renderCoursesTable(courseData);
+        } catch (error) {
+            console.error('Ошибка при загрузке данных:', error);
+            this.renderProjectsSection(this.data.projects);
+            this.renderCoursesTable(this.data.courseTable);
+        }
     }
-    
-    /**
-     * Инициализировать проекты
-     */
-    initProjectsComponent() {
+
+    async fetchData(url) {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error(`Ошибка загрузки: ${url}`);
+        return response.json();
+    }
+
+    renderProjectsSection(projectsData) {
         const container = document.getElementById('projects-list');
         if (!container) return;
-        
-        const projectList = new ProjectCardList(this.projects);
+
+        const projectList = new ProjectCardList(projectsData);
+        this.addProjectFilters(container, projectList);
         container.innerHTML = projectList.renderAll();
+    }
+
+    addProjectFilters(container, projectList) {
+        const filterContainer = document.createElement('div');
+        filterContainer.id = 'project-filters';
+        filterContainer.style.cssText = `
+            margin-bottom: 20px;
+            padding: 15px;
+            background: var(--card-bg);
+            border-radius: 8px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        `;
+
+        const technologies = [...new Set(projectList.projects.flatMap(p => p.technologies))];
+
+        filterContainer.innerHTML = `
+            <input type="text" id="project-search" placeholder="Поиск по названию..." style="
+                padding: 8px;
+                background: var(--bg-dark);
+                border: 1px solid var(--primary-green);
+                color: var(--text-light);
+                border-radius: 4px;
+                flex: 1;
+                min-width: 200px;
+            ">
+            <select id="project-tech-filter" style="
+                padding: 8px;
+                background: var(--bg-dark);
+                border: 1px solid var(--primary-green);
+                color: var(--text-light);
+                border-radius: 4px;
+            ">
+                <option value="">Все технологии</option>
+                ${technologies.map(tech => `<option>${tech}</option>`).join('')}
+            </select>
+            <button id="project-reset" style="
+                padding: 8px 16px;
+                background: var(--primary-green);
+                color: var(--bg-dark);
+                border: none;
+                border-radius: 4px;
+                cursor: pointer;
+                font-weight: bold;
+            ">Сбросить</button>
+        `;
+
+        const container = document.getElementById('projects-list');
+        container.parentElement.insertBefore(filterContainer, container);
+
+        const searchInput = document.getElementById('project-search');
+        const techFilter = document.getElementById('project-tech-filter');
+        const resetBtn = document.getElementById('project-reset');
+
+        searchInput.addEventListener('input', (e) => {
+            const filtered = new ProjectCardList(projectList.projects)
+                .filterByName(e.target.value)
+                .renderAll();
+            container.innerHTML = filtered;
+        });
+
+        techFilter.addEventListener('change', (e) => {
+            const filtered = e.target.value
+                ? new ProjectCardList(projectList.projects).filterByTechnology(e.target.value).renderAll()
+                : projectList.renderAll();
+            container.innerHTML = filtered;
+        });
+
+
+export default App;
         
         // Добавляем фильтры
         const filterContainer = document.createElement('div');
@@ -135,9 +192,6 @@ class App {
         });
     }
     
-    /**
-     * Инициализировать таблицу курсов
-     */
     initCoursesTable() {
         const container = document.getElementById('courses-table');
         if (!container) return;
@@ -350,12 +404,8 @@ class App {
         const aboutSection = document.querySelector('main');
         if (!aboutSection || !document.querySelector('main h1') || !document.querySelector('main h1').textContent.includes('Обо мне')) return;
         
-        // Добавить конвертер в About
     }
     
-    /**
-     * Установить слушатели событий
-     */
     setupEventListeners() {
         // Закрытие меню при клике на ссылку
         document.querySelectorAll('nav a').forEach(link => {

@@ -1,42 +1,36 @@
-/* ========== CSS ПЕРЕМЕННЫЕ (все цвета и отступы в одном месте) ========== */
 :root {
-    /* ===== ЦВЕТОВАЯ СХЕМА ===== */
-    --primary-green: #00ff41;     /* Основной - неоновый зеленый */
-    --secondary-pink: #ff00ff;     /* Дополнительный - неоновый розовый */
-    --bg-dark: #0d0208;            /* Фон - почти черный */
-    --text-light: #00ff41;         /* Текст - зеленый */
-    --card-bg: #1a0f1a;            /* Фон карточек - темно-фиолетовый */
     
-    /* ===== СИСТЕМА ОТСТУПОВ (чтобы везде было ровно) ===== */
-    --spacing-xs: 4px;              /* Очень маленький отступ */
-    --spacing-sm: 8px;              /* Маленький отступ */
-    --spacing-md: 16px;             /* Средний отступ */
-    --spacing-lg: 24px;             /* Большой отступ */
-    --spacing-xl: 32px;             /* Очень большой отступ */
-    --spacing-xxl: 48px;            /* Максимальный отступ */
+    --primary-green: #00ff41;    
+    --secondary-pink: #ff00ff;     
+    --bg-dark: #0d0208;           
+    --text-light: #00ff41;         
+    --card-bg: #1a0f1a;           
     
-    /* ===== РАЗМЕРЫ ===== */
-    --container-width: 1200px;      /* Максимальная ширина контента */
-    --border-radius: 8px;           /* Радиус скругления углов */
-    --header-bg: #1a0f1a;           /* фон шапки по умолчанию (тёмный) */
-    --row-even-bg: #2a152a;         /* фон четных строк таблицы */
+    
+    --spacing-xs: 4px;              
+    --spacing-sm: 8px;             
+    --spacing-md: 16px;            
+    --spacing-lg: 24px;             
+    --spacing-xl: 32px;             
+    --spacing-xxl: 48px;            
+    --container-width: 1200px;    
+    --border-radius: 8px;     
+    --header-bg: #1a0f1a;
+    --row-even-bg: #2a152a; 
 }
 
-/* ========== ПЕРЕМЕННЫЕ ДЛЯ СВЕТЛОЙ ТЕМЫ (переопределяют темные значения) ========== */
 body[data-theme="light"] {
-    --bg-dark: #f7f7f7;      /* светлый фон */
-    --text-light: #0b0b0b;   /* темный текст */
-    --card-bg: #ffffff;      /* карточки белые */
-    --primary-green: #007a3d;/* тёмно-зелёный для акцентов */
-    --secondary-pink: #8b1a5a;/* более тёмный розовый для контраста */
+    --bg-dark: #f7f7f7;
+    --text-light: #0b0b0b;
+    --card-bg: #ffffff;
+    --primary-green: #007a3d;
+    --secondary-pink: #8b1a5a;
 }
 
-/* Отключаем декоративные полосы для светлой темы */
 body[data-theme="light"]::after {
     background: none;
 }
 
-/* Кнопка переключения темы */
 #theme-toggle {
     background: transparent;
     color: var(--primary-green);
@@ -55,34 +49,25 @@ body[data-theme="light"]::after {
     color: var(--bg-dark);
 }
 
-/* УНИВЕРСАЛЬНЫЙ СЕЛЕКТОР (обнуляем всё)  */
 * {
     margin: 0;
     padding: 0;
-    box-sizing: border-box;         /* Чтобы ширина считалась с padding'ом */
+    box-sizing: border-box;
 }
 
-/*  СЕЛЕКТОР ТЕГА ДЛЯ BODY  */
 body {
     /* Шрифты */
-    font-family: 'Courier New', monospace;  /* Стильный моноширинный шрифт */
+    font-family: 'Courier New', monospace;
     font-size: 16px;
-    line-height: 1.6;               /* Межстрочный интервал */
-    
-    /* Цвета */
+    line-height: 1.6;  
     background: var(--bg-dark);
     color: var(--text-light);
-    
-    /* Расположение */
-    min-height: 100vh;               /* Минимальная высота на весь экран */
+    min-height: 100vh; 
     display: flex;
     flex-direction: column;
-    
-    /* Позиционирование для псевдоэлемента */
     position: relative;
 }
 
-/* ПСЕВДОЭЛЕМЕНТ - ЭФФЕКТ СТАРОГО ТЕЛЕВИЗОРА */
 body::after {
     content: "";
     position: fixed;
@@ -98,11 +83,10 @@ body::after {
         transparent 2px
     );
     
-    pointer-events: none;             /* Ключево: не перекывает клики */
+    pointer-events: none; 
     z-index: 1;
 }
 
-/* СЕЛЕКТОР ТЕГА ДЛЯ HEADER  */
 header {
     background: var(--header-bg);
     border-bottom: 2px solid var(--primary-green);
@@ -117,7 +101,6 @@ header {
     padding: 10px var(--spacing-md);
 }
 
-/* НАВИГАЦИЯ */
 nav ul {
     list-style: none;
     display: flex;
@@ -128,7 +111,6 @@ nav ul {
     margin: 0;
 }
 
-/* СЕЛЕКТОР ТЕГА ДЛЯ ССЫЛОК В НАВИГАЦИИ */
 nav a {
     color: var(--text-light);
     text-decoration: none;
@@ -141,28 +123,23 @@ nav a {
     font-size: 14px;
 }
 
-/* ПСЕВДОКЛАСС :hover - при наведении */
 nav a:hover {
     border-color: var(--primary-green);
     background: rgba(0, 255, 65, 0.1);
     text-shadow: 0 0 8px var(--primary-green), 0 0 15px var(--secondary-pink);
 }
-
-/* СЕЛЕКТОР КЛАССА для активной страницы */
 .active {
     background: var(--primary-green);
     color: var(--bg-dark);
 }
 
-/* ========== СЕЛЕКТОР ID (пример выполнения ТЗ) ========== */
 #main-title {
     font-size: 3rem;
     margin-bottom: var(--spacing-lg);
 }
 
-/* ========== MAIN КОНТЕЙНЕР ========== */
 main {
-    flex: 1;                            /* Занимает все свободное место */
+    flex: 1;
     max-width: var(--container-width);
     margin: 0 auto;
     padding: 0 var(--spacing-md);
@@ -171,7 +148,7 @@ main {
 
 /* ========== ЗАГОЛОВКИ (h1-h6) ========== */
 h1 {
-    font-size: 2.5rem;
+    font-size: 1.5rem;
     margin-bottom: var(--spacing-lg);
     color: var(--secondary-pink);
     text-shadow: 0 0 10px var(--secondary-pink);
@@ -190,12 +167,10 @@ h3 {
     margin: var(--spacing-md) 0 var(--spacing-sm);
 }
 
-/* ========== ПАРАГРАФЫ ========== */
 p {
     margin-bottom: var(--spacing-md);
 }
 
-/* ПСЕВДОЭЛЕМЕНТ ::first-letter для первого абзаца */
 .first-paragraph::first-letter {
     font-size: 3rem;
     color: var(--secondary-pink);
@@ -206,7 +181,6 @@ p {
     text-shadow: 0 0 15px var(--secondary-pink);
 }
 
-/* ========== СПИСКИ (ul/ol) ========== */
 ul, ol {
     margin: var(--spacing-md) 0 var(--spacing-md) var(--spacing-xl);
 }
@@ -215,10 +189,9 @@ li {
     margin-bottom: var(--spacing-sm);
 }
 
-/* ПСЕВДОЭЛЕМЕНТ ::marker - стилизация маркеров списка */
 ul li::marker {
     color: var(--primary-green);
-    content: "► ";                     /* Нестандартный маркер */
+    content: "► "; 
 }
 
 ol li::marker {
@@ -226,7 +199,6 @@ ol li::marker {
     font-weight: bold;
 }
 
-/* ========== КАРТОЧКИ ПОРТФОЛИО (GRID) ========== */
 .projects-container {
     display: grid;
     grid-template-columns: 1fr;
@@ -270,14 +242,12 @@ ol li::marker {
     font-size: 0.85rem;
 }
 
-/* ПСЕВДОКЛАСС :hover для карточек */
 .project-card:hover {
     transform: translateY(-5px);
     box-shadow: 0 8px 15px rgba(255, 0, 255, 0.3);
     border-color: var(--secondary-pink);
 }
 
-/* ПСЕВДОЭЛЕМЕНТ для эффекта сканирования */
 .project-card:hover::after {
     content: "";
     position: absolute;
@@ -295,7 +265,6 @@ ol li::marker {
     border-radius: var(--border-radius);
 }
 
-/* Адаптивность карточек */
 @media (min-width: 768px) and (max-width: 1024px) {
     .projects-container {
         grid-template-columns: repeat(2, 1fr);
@@ -308,7 +277,6 @@ ol li::marker {
     }
 }
 
-/* ========== ИЗОБРАЖЕНИЯ С ПОДПИСЬЮ ========== */
 figure {
     margin: var(--spacing-xl) 0;
     text-align: center;
@@ -332,7 +300,6 @@ figcaption {
     color: var(--secondary-pink);
 }
 
-/* ========== КНОПКИ ========== */
 .button {
     display: inline-block;
     background: transparent;
@@ -347,7 +314,6 @@ figcaption {
     margin: var(--spacing-md) 0;
 }
 
-/* ПСЕВДОКЛАСС :hover для кнопок */
 .button:hover {
     background: var(--primary-green);
     color: var(--bg-dark);
@@ -355,7 +321,6 @@ figcaption {
     transform: translateY(-2px);
 }
 
-/* ========== КАРТОЧКИ ДЛЯ ПОРТФОЛИО ========== */
 .projects-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -373,14 +338,12 @@ figcaption {
     position: relative;
 }
 
-/* ПСЕВДОКЛАСС :hover для карточек */
 .project-card:hover {
     transform: translateY(-5px);
     box-shadow: 0 8px 15px rgba(255, 0, 255, 0.3);
     border-color: var(--secondary-pink);
 }
 
-/* ПСЕВДОЭЛЕМЕНТ для эффекта сканирования */
 .project-card:hover::after {
     content: "";
     position: absolute;
@@ -398,13 +361,11 @@ figcaption {
     border-radius: var(--border-radius);
 }
 
-/* АНИМАЦИЯ для сканирующей строки */
 @keyframes scan {
     0% { transform: translateY(-100%); }
     100% { transform: translateY(100%); }
 }
 
-/* ========== ТАБЛИЦЫ ========== */
 table {
     width: 100%;
     border-collapse: collapse;
@@ -430,12 +391,10 @@ tr:nth-child(even) {
     background: var(--row-even-bg);
 }
 
-/* ПСЕВДОКЛАСС :hover для строк таблицы */
 tr:hover {
     background: rgba(255, 0, 255, 0.1);
 }
 
-/* ========== ФОРМА ОБРАТНОЙ СВЯЗИ ========== */
 .form-group {
     margin-bottom: var(--spacing-lg);
 }
@@ -447,7 +406,6 @@ label {
     font-weight: bold;
 }
 
-/* СЕЛЕКТОР ПО АТРИБУТУ */
 input[type="text"],
 input[type="email"],
 textarea {
@@ -462,7 +420,6 @@ textarea {
     transition: all 0.3s ease;
 }
 
-/* ПСЕВДОКЛАСС :focus - при фокусе */
 input:focus,
 textarea:focus {
     outline: none;
@@ -489,7 +446,6 @@ button:hover {
     transform: translateY(-2px);
 }
 
-/* ========== ЦИТАТА ========== */
 blockquote {
     background: var(--card-bg);
     border-left: 4px solid var(--secondary-pink);
@@ -499,7 +455,6 @@ blockquote {
     position: relative;
 }
 
-/* ПСЕВДОЭЛЕМЕНТ для кавычек */
 blockquote::before {
     content: '"';
     font-size: 4rem;
@@ -517,7 +472,6 @@ cite {
     font-style: normal;
 }
 
-/* ========== FOOTER (ПОДВАЛ) ========== */
 footer {
     background: #1a0f1a;
     border-top: 2px solid var(--primary-green);
@@ -537,7 +491,6 @@ footer a {
     transition: color 0.3s ease;
 }
 
-/* ПСЕВДОЭЛЕМЕНТ для декоративной полоски */
 footer::before {
     content: "";
     position: absolute;
@@ -554,15 +507,11 @@ footer::before {
     animation: move 3s linear infinite;
 }
 
-/* Анимация для полоски */
 @keyframes move {
     0% { transform: translateX(0); }
     100% { transform: translateX(20px); }
 }
 
-/* ========== АНИМАЦИИ ДЛЯ ГЛИТЧА ========== */
-
-/* Эффект глитча для заголовков при наведении */
 h1:hover {
     animation: subtleGlitch 0.2s ease infinite;
 }
@@ -575,7 +524,6 @@ h1:hover {
     100% { transform: translate(0); }
 }
 
-/* Эффект мерцания для body (усиливаем вайб) - сделано менее агрессивным для доступности */
 body {
     animation: flicker 0.5s infinite;
 }
@@ -586,7 +534,6 @@ body {
     100% { opacity: 0.99; }
 }
 
-    /* Уменьшаем заголовки */
     h1 {
         font-size: 2rem;
     }
@@ -595,7 +542,6 @@ body {
         font-size: 1.5rem;
     }
     
-    /* На мобильных экранах делаем навигацию колонкой */
     @media (max-width: 767px) {
         nav ul {
             flex-direction: column;
@@ -604,42 +550,29 @@ body {
         }
     }
     
-    /* Сетка в одну колонку */
     .projects-grid {
         grid-template-columns: 1fr;
     }
     
-    /* Уменьшаем отступы */
     :root {
         --spacing-xl: 24px;
         --spacing-xxl: 32px;
     }
     
-    /* Таблицы скроллятся горизонтально */
     table {
         display: block;
         overflow-x: auto;
     }
-
-
-/* ========== ДОПОЛНИТЕЛЬНЫЙ КЛАСС ДЛЯ ТЕКСТА ========== */
 .highlight {
     color: var(--secondary-pink);
     font-weight: bold;
 }
 
-/* ========== СПЕЦСИМВОЛЫ (уже есть в HTML) ========== */
-/* &copy; - копирайт */
-/* &nbsp; - неразрывный пробел */
-/* &lt; - < */
-/* &gt; - > */
-/* ===== БУРГЕР МЕНЮ ===== */
 
 #menu-toggle {
     display: none;
 }
 
-/* по умолчанию (мобилка) меню скрыто */
 nav ul {
     display: none;
     flex-direction: column;
@@ -661,12 +594,10 @@ nav ul li {
     padding: 8px 0;
 }
 
-/* при клике показывается */
 #menu-toggle:checked ~ nav ul {
     display: flex !important;
 }
 
-/* ===== ПЛАНШЕТ (768px - 1024px) ===== */
 @media (min-width: 768px) and (max-width: 1024px) {
     .burger {
         display: none;
@@ -690,7 +621,6 @@ nav ul li {
     }
 }
 
-/* ===== ДЕСКТОП (более 1024px) ===== */
 @media (min-width: 1025px) {
     .burger {
         display: none;
@@ -713,7 +643,6 @@ nav ul li {
     }
 }
 
-/* ===== ДЕСКТОП ===== */
 @media (min-width: 1024px) {
     nav ul {
         flex-direction: row;

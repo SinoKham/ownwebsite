@@ -1,5 +1,3 @@
-//КОМПОНЕНТ ДЛЯ ТАБЛИЦ
-
 export class DataTable {
     constructor(data = [], columns = []) {
         this.data = data;
@@ -8,27 +6,18 @@ export class DataTable {
         this.sortColumn = null;
         this.sortOrder = 'asc';
     }
-    
-    /**
-     * Установить данные
-     */
+
     setData(data) {
         this.data = data;
         this.filteredData = [...this.data];
         return this;
     }
-    
-    /**
-     * Установить колонки
-     */
+
     setColumns(columns) {
         this.columns = columns;
         return this;
     }
-    
-    /**
-     * Фильтровать данные по значению в колонке
-     */
+
     filter(columnKey, searchValue) {
         this.filteredData = this.data.filter(row => {
             const value = row[columnKey];
@@ -36,57 +25,45 @@ export class DataTable {
         });
         return this;
     }
-    
-    /**
-     * Сортировать по колонке
-     */
+
     sort(columnKey, order = 'asc') {
         this.sortColumn = columnKey;
         this.sortOrder = order;
-        
+
         this.filteredData.sort((a, b) => {
             const valA = a[columnKey];
             const valB = b[columnKey];
-            
+
             if (typeof valA === 'number' && typeof valB === 'number') {
                 return order === 'asc' ? valA - valB : valB - valA;
             }
-            
+
             const strA = valA.toString().toLowerCase();
             const strB = valB.toString().toLowerCase();
-            return order === 'asc' 
-                ? strA.localeCompare(strB) 
+            return order === 'asc'
+                ? strA.localeCompare(strB)
                 : strB.localeCompare(strA);
         });
-        
+
         return this;
     }
-    
-    /**
-     * Получить отфильтрованные данные
-     */
+
     getData() {
         return this.filteredData;
     }
-    
-    /**
-     * Сбросить фильтры
-     */
+
     reset() {
         this.filteredData = [...this.data];
         this.sortColumn = null;
         this.sortOrder = 'asc';
         return this;
     }
-    
-    /**
-     * Рендерить таблицу
-     */
+
     render() {
         const headerRow = this.columns
             .map(col => `<th>${col.label}</th>`)
             .join('');
-        
+
         const dataRows = this.filteredData
             .map(row => {
                 const cells = this.columns
@@ -101,7 +78,7 @@ export class DataTable {
                 return `<tr>${cells}</tr>`;
             })
             .join('');
-        
+
         return `
             <table>
                 <thead>
@@ -113,10 +90,7 @@ export class DataTable {
             </table>
         `;
     }
-    
-    /**
-     * Загрузить данные асинхронно
-     */
+
     async loadData(url) {
         try {
             const response = await fetch(url);

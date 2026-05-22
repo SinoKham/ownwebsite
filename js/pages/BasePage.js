@@ -1,37 +1,23 @@
-//БАЗА ДЛЯ ВСЕХ СТРАНИЦ (POM)
-
 export class BasePage {
     constructor(pageName) {
         this.pageName = pageName;
         this.currentTheme = localStorage.getItem('theme') || 'dark';
     }
-    
-    /**
-     * Получить элемент по селектору
-     */
+
     $(selector) {
         return document.querySelector(selector);
     }
-    
-    /**
-     * Получить все элементы по селектору
-     */
+
     $$(selector) {
         return document.querySelectorAll(selector);
     }
-    
-    /**
-     * Инициализировать страницу
-     */
+
     init() {
         console.log(`Инициализирована страница: ${this.pageName}`);
         this.setupThemeToggle();
         this.setupMenuToggle();
     }
-    
-    /**
-     * Переключение темы
-     */
+
     setupThemeToggle() {
         const themeBtn = this.$('#theme-toggle');
         if (themeBtn) {
@@ -40,14 +26,11 @@ export class BasePage {
             });
         }
     }
-    
-    /**
-     * Переключение меню на мобильке
-     */
+
     setupMenuToggle() {
         const menuToggle = this.$('#menu-toggle');
         const navLinks = this.$$('nav a');
-        
+
         if (menuToggle && navLinks.length > 0) {
             navLinks.forEach(link => {
                 link.addEventListener('click', () => {
@@ -56,10 +39,7 @@ export class BasePage {
             });
         }
     }
-    
-    /**
-     * Переключить тему
-     */
+
     toggleTheme() {
         this.currentTheme = this.currentTheme === 'dark' ? 'light' : 'dark';
         if (this.currentTheme === 'light') {
@@ -69,10 +49,7 @@ export class BasePage {
         }
         localStorage.setItem('theme', this.currentTheme);
     }
-    
-    /**
-     * Рендерить HTML элемент
-     */
+
     render(html, container) {
         if (typeof container === 'string') {
             container = this.$(container);
@@ -81,10 +58,7 @@ export class BasePage {
             container.innerHTML = html;
         }
     }
-    
-    /**
-     * Добавить класс
-     */
+
     addClass(element, className) {
         if (typeof element === 'string') {
             element = this.$(element);
@@ -93,10 +67,7 @@ export class BasePage {
             element.classList.add(className);
         }
     }
-    
-    /**
-     * Удалить класс
-     */
+
     removeClass(element, className) {
         if (typeof element === 'string') {
             element = this.$(element);
@@ -105,10 +76,7 @@ export class BasePage {
             element.classList.remove(className);
         }
     }
-    
-    /**
-     * Проверить наличие класса
-     */
+
     hasClass(element, className) {
         if (typeof element === 'string') {
             element = this.$(element);
