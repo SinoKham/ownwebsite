@@ -346,9 +346,6 @@ class App {
         }
     }
     
-    /**
-     * Инициализировать конвертер валют
-     */
     initCurrencyConverter() {
         const aboutSection = document.querySelector('main');
         if (!aboutSection || !document.querySelector('main h1') || !document.querySelector('main h1').textContent.includes('Обо мне')) return;
