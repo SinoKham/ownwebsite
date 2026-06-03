@@ -54,9 +54,14 @@ body[data-theme="light"]::after {
     padding: 0;
     box-sizing: border-box;
 }
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
 
 body {
-    /* Шрифты */
     font-family: 'Courier New', monospace;
     font-size: 16px;
     line-height: 1.6;  
@@ -71,11 +76,7 @@ body {
 body::after {
     content: "";
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    
+    inset: 0;
     background: repeating-linear-gradient(
         0deg,
         rgba(0, 255, 65, 0.03) 0px,
@@ -408,6 +409,9 @@ label {
 
 input[type="text"],
 input[type="email"],
+input[type="tel"],
+input[type="date"],
+input[type="file"],
 textarea {
     width: 100%;
     padding: var(--spacing-md);
@@ -425,6 +429,12 @@ textarea:focus {
     outline: none;
     border-color: var(--secondary-pink);
     box-shadow: 0 0 10px var(--secondary-pink);
+}
+.form-error {
+    color: #ff6b6b;
+    font-size: 12px;
+    min-height: 18px;
+    margin-top: 4px;
 }
 
 button {
@@ -474,6 +484,7 @@ cite {
 
 footer {
     background: #1a0f1a;
+    overflow: hidden;
     border-top: 2px solid var(--primary-green);
     padding: var(--spacing-xl) 0;
     margin-top: var(--spacing-xl);
@@ -495,8 +506,8 @@ footer::before {
     content: "";
     position: absolute;
     top: -2px;
-    left: 0;
-    width: 100%;
+    left: -20px;
+    width: calc(100% + 20px);
     height: 2px;
     background: repeating-linear-gradient(
         90deg,
