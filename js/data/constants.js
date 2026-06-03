@@ -3,8 +3,8 @@
 export const siteInfo = {
     author: 'Сино Хамраев',
     university: 'ТюмГУ',
-    email: 'sinohamraev@gmail.com',
-    phone: '89324113091',
+    email: 'si***ev@gmail.com',
+    phone: '89***91',
     city: 'Тюмень',
     age: 19
 };
@@ -13,19 +13,19 @@ export const skills = [
     {
         name: 'HTML5',
         level: 2,
-        experience: '6 месяцев',
+        experience: '7 месяцев',
         category: 'Frontend'
     },
     {
         name: 'CSS3',
         level: 1,
-        experience: '6 месяцев',
+        experience: '7 месяцев',
         category: 'Frontend'
     },
     {
         name: 'JavaScript',
         level: 1,
-        experience: '6 месяцев',
+        experience: '7 месяцев',
         category: 'Frontend'
     },
     {
@@ -37,7 +37,7 @@ export const skills = [
     {
         name: 'C#',
         level: 3,
-        experience: 'язык который я сейчас знаю лучше всего',
+        experience: '1 год, язык который я сейчас знаю лучше всего',
         category: 'Backend'
     },
     {
