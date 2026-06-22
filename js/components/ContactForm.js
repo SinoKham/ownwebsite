@@ -15,6 +15,11 @@ export class ContactForm {
         this.onSubmit = onSubmit;
         this.allowedPhotoTypes = ALLOWED_PHOTO_TYPES;
         this.hasInvalidPhotoSelection = false;
+        this.root = null;
+        this.fields = {};
+        this.errors = {};
+        this.nameParts = null;
+        this.photoPreview = null;
         this.validators = {
             name: (val) => {
                 const nameRegex = /^[а-яА-ЯёЁ]+(?:[\s-][а-яА-ЯёЁ]+){1,2}$/;
@@ -91,51 +96,108 @@ export class ContactForm {
         return { isValid: true, message: '' };
     }
 
-    render = () => `
-        <form id="contact-form" novalidate>
-            <h2>Форма обратной связи</h2>
-            
-            <div class="form-group">
-                <label for="name">ФИО (кириллица, 2–3 слова):</label>
-                <input type="text" id="name" name="name" placeholder="Иван Петрович Сидоров" maxlength="100" autocomplete="name" required>
-                <div id="name-error" class="form-error" aria-live="polite"></div>
-                <div id="name-parts" style="margin-top: 10px; font-size: 12px; color: var(--secondary-pink);"></div>
-            </div>
-            
-            <div class="form-group">
-                <label for="email">Email:</label>
-                <input type="email" id="email" name="email" placeholder="example@example.com" maxlength="254" autocomplete="email" required>
-                <div id="email-error" class="form-error" aria-live="polite"></div>
-            </div>
-            
-            <div class="form-group">
-                <label for="phone">Номер телефона:</label>
-                <input type="tel" id="phone" name="phone" placeholder="+7 (999) 123-45-67" maxlength="18" autocomplete="tel" required>
-                <div id="phone-error" class="form-error" aria-live="polite"></div>
-            </div>
-            
-            <div class="form-group">
-                <label for="date">Желаемая дата связи:</label>
-                <input type="date" id="date" name="date" required>
-                <div id="date-error" class="form-error" aria-live="polite"></div>
-            </div>
-            
-            <div class="form-group">
-                <label for="photo">Загрузить фото (JPG или PNG, до 5 МБ):</label>
-                <input type="file" id="photo" name="photo" accept=".jpg,.jpeg,.png,image/jpeg,image/png">
-                <div id="photo-error" class="form-error" aria-live="polite"></div>
-                <div id="photo-preview" style="margin-top: 10px;"></div>
-            </div>
-            
-            <div class="form-group">
-                <label for="message">Сообщение:</label>
-                <textarea id="message" name="message" rows="5" placeholder="Ваше сообщение..." minlength="${MIN_MESSAGE_LENGTH}" maxlength="${MAX_MESSAGE_LENGTH}" required></textarea>
-                <div id="message-error" class="form-error" aria-live="polite"></div>
-            </div>
-            
-            <button type="submit">Отправить сообщение</button>
-        </form>
-    `
+    createField = ({ field, labelText, inputTag = 'input', type = 'text', attributes = {}, extraElement = null }) => {
+        const group = document.createElement('div');
+        group.className = 'form-group';
+
+        const label = document.createElement('label');
+        label.htmlFor = field;
+        label.textContent = labelText;
+
+        const input = document.createElement(inputTag);
+        input.id = field;
+        input.name = field;
+        if (inputTag === 'input') input.type = type;
+        Object.entries(attributes).forEach(([name, value]) => {
+            if (value === true) {
+                input.setAttribute(name, '');
+            } else {
+                input.setAttribute(name, value);
+            }
+        });
+
+        const error = document.createElement('div');
+        error.id = `${field}-error`;
+        error.className = 'form-error';
+        error.setAttribute('aria-live', 'polite');
+
+        group.append(label, input, error);
+        if (extraElement) group.appendChild(extraElement);
+
+        this.fields[field] = input;
+        this.errors[field] = error;
+        return group;
+    }
+
+    createElement = () => {
+        this.fields = {};
+        this.errors = {};
+
+        const form = document.createElement('form');
+        form.id = 'contact-form';
+        form.noValidate = true;
+
+        const title = document.createElement('h2');
+        title.textContent = 'Форма обратной связи';
+
+        const nameParts = document.createElement('div');
+        nameParts.id = 'name-parts';
+        nameParts.className = 'name-parts';
+
+        this.nameParts = nameParts;
+        this.photoPreview = document.createElement('div');
+        this.photoPreview.id = 'photo-preview';
+        this.photoPreview.className = 'photo-preview';
+
+        const submitButton = document.createElement('button');
+        submitButton.type = 'submit';
+        submitButton.textContent = 'Отправить сообщение';
+
+        form.append(
+            title,
+            this.createField({
+                field: 'name',
+                labelText: 'ФИО (кириллица, 2–3 слова):',
+                attributes: { placeholder: 'Иван Петрович Сидоров', maxlength: '100', autocomplete: 'name', required: true },
+                extraElement: nameParts
+            }),
+            this.createField({
+                field: 'email',
+                labelText: 'Email:',
+                type: 'email',
+                attributes: { placeholder: 'example@example.com', maxlength: '254', autocomplete: 'email', required: true }
+            }),
+            this.createField({
+                field: 'phone',
+                labelText: 'Номер телефона:',
+                type: 'tel',
+                attributes: { placeholder: '+7 (999) 123-45-67', maxlength: '18', autocomplete: 'tel', required: true }
+            }),
+            this.createField({
+                field: 'date',
+                labelText: 'Желаемая дата связи:',
+                type: 'date',
+                attributes: { required: true }
+            }),
+            this.createField({
+                field: 'photo',
+                labelText: 'Загрузить фото (JPG или PNG, до 5 МБ):',
+                type: 'file',
+                attributes: { accept: '.jpg,.jpeg,.png,image/jpeg,image/png' },
+                extraElement: this.photoPreview
+            }),
+            this.createField({
+                field: 'message',
+                labelText: 'Сообщение:',
+                inputTag: 'textarea',
+                attributes: { rows: '5', placeholder: 'Ваше сообщение...', minlength: String(MIN_MESSAGE_LENGTH), maxlength: String(MAX_MESSAGE_LENGTH), required: true }
+            }),
+            submitButton
+        );
+
+        this.root = form;
+        return form;
+    }
 
     mount = (container) => {
         if (typeof container === 'string') {
@@ -144,18 +206,18 @@ export class ContactForm {
 
         if (!container) return;
 
-        container.innerHTML = this.render();
+        container.replaceChildren(this.createElement());
         this.setupEventListeners();
     }
 
     setupEventListeners = () => {
-        const form = document.getElementById('contact-form');
-        const nameInput = document.getElementById('name');
-        const emailInput = document.getElementById('email');
-        const dateInput = document.getElementById('date');
-        const photoInput = document.getElementById('photo');
-        const phoneInput = document.getElementById('phone');
-        const messageInput = document.getElementById('message');
+        const form = this.root;
+        const nameInput = this.fields.name;
+        const emailInput = this.fields.email;
+        const dateInput = this.fields.date;
+        const photoInput = this.fields.photo;
+        const phoneInput = this.fields.phone;
+        const messageInput = this.fields.message;
 
         if (dateInput) {
             dateInput.min = new Date().toISOString().split('T')[0];
@@ -169,7 +231,7 @@ export class ContactForm {
 
             nameInput.addEventListener('change', (e) => {
                 const parts = this.parseFullName(e.target.value);
-                const namePartsDiv = document.getElementById('name-parts');
+                const namePartsDiv = this.nameParts;
                 if (namePartsDiv && e.target.value.trim()) {
                     namePartsDiv.innerHTML = `
                         <strong>Распарсено:</strong><br>
@@ -217,7 +279,7 @@ export class ContactForm {
     handlePhotoChange = (event) => {
         const photoInput = event.target;
         const file = photoInput.files[0];
-        const preview = document.getElementById('photo-preview');
+        const preview = this.photoPreview;
         if (preview) preview.innerHTML = '';
 
         if (!file) {
@@ -251,15 +313,15 @@ export class ContactForm {
     }
 
     setFieldError = (fieldName, message) => {
-        const errorElement = document.getElementById(`${fieldName}-error`);
-        const inputElement = document.getElementById(fieldName);
+        const errorElement = this.errors[fieldName];
+        const inputElement = this.fields[fieldName];
 
         if (errorElement) errorElement.textContent = message;
         if (inputElement) inputElement.setCustomValidity(message);
     }
 
     validateField = (fieldName) => {
-        const inputElement = document.getElementById(fieldName);
+        const inputElement = this.fields[fieldName];
         if (!inputElement) return true;
 
         const value = inputElement.value.trim();
@@ -360,18 +422,18 @@ export class ContactForm {
 
         document.body.appendChild(modal);
 
-        const closeBtn = document.getElementById('close-modal');
+        const closeBtn = modal.querySelector('#close-modal');
         closeBtn.addEventListener('click', () => {
             modal.remove();
-            const form = document.getElementById('contact-form');
+            const form = this.root;
             if (form) form.reset();
 
-            const preview = document.getElementById('photo-preview');
+            const preview = this.photoPreview;
             if (preview) preview.innerHTML = '';
 
             this.hasInvalidPhotoSelection = false;
             ['name', 'email', 'phone', 'date', 'message', 'photo'].forEach((fieldName) => this.setFieldError(fieldName, ''));
-            const nameParts = document.getElementById('name-parts');
+            const nameParts = this.nameParts;
             if (nameParts) nameParts.textContent = '';
         });
     }
