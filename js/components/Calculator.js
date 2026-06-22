@@ -4,6 +4,7 @@ export class Calculator {
         this.result = 0;
         this.operation = null;
         this.shouldResetDisplay = false;
+        this.root = null;
     }
 
     add(num) {
@@ -27,8 +28,13 @@ export class Calculator {
         return this;
     }
 
+    getCurrentNumber() {
+        const value = String(this.display || '0');
+        return /^-?(?:\d+|\d+\.\d+|\.\d+)$/.test(value) ? Number(value) : 0;
+    }
+
     calculate(op) {
-        const current = parseFloat(this.display) || 0;
+        const current = this.getCurrentNumber();
 
         if (this.operation !== null && !this.shouldResetDisplay) {
             this.result = this.performOperation(this.result, current, this.operation);
@@ -54,7 +60,7 @@ export class Calculator {
     }
 
     equals() {
-        const current = parseFloat(this.display) || 0;
+        const current = this.getCurrentNumber();
         if (this.operation !== null) {
             this.result = this.performOperation(this.result, current, this.operation);
             this.display = this.result;
@@ -122,12 +128,13 @@ export class Calculator {
         if (!container) return;
 
         container.innerHTML = this.render();
+        this.root = container.querySelector('#calculator-section');
         this.setupEventListeners();
     }
 
     setupEventListeners() {
-        const buttons = document.querySelectorAll('.calc-btn');
-        const display = document.getElementById('calc-display');
+        const buttons = this.root.querySelectorAll('.calc-btn');
+        const display = this.root.querySelector('#calc-display');
 
         buttons.forEach(btn => {
             btn.addEventListener('click', (e) => {

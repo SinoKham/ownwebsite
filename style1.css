@@ -770,3 +770,140 @@ nav ul {
         padding: 8px 12px;
     }
 }
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at 20% 20%, rgba(255, 0, 255, 0.08), transparent 28%),
+        radial-gradient(circle at 80% 10%, rgba(0, 255, 65, 0.08), transparent 24%);
+    animation: crtFlicker 2.8s steps(2, end) infinite;
+    pointer-events: none;
+    z-index: 2;
+    mix-blend-mode: screen;
+}
+
+body::after {
+    z-index: 3;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 255, 65, 0.08) 0px,
+        rgba(0, 0, 0, 0.35) 1px,
+        transparent 3px,
+        transparent 5px
+    );
+}
+
+@keyframes crtFlicker {
+    0%, 100% { opacity: 0.28; }
+    50% { opacity: 0.12; }
+}
+
+h1:hover,
+h2:hover,
+.project-card h3:hover {
+    animation: subtleGlitch 0.2s ease infinite;
+    text-shadow: -2px 0 var(--secondary-pink), 2px 0 var(--primary-green), 0 0 18px currentColor;
+}
+
+.interactive-card,
+.currency-converter,
+#contact-form,
+#calculator-section {
+    margin-top: 40px;
+    padding: 20px;
+    background: var(--card-bg);
+    border: 2px solid var(--primary-green);
+    border-radius: var(--border-radius);
+    box-shadow: 0 0 16px rgba(0, 255, 65, 0.22), inset 0 0 18px rgba(255, 0, 255, 0.05);
+    overflow: hidden;
+    position: relative;
+}
+
+.interactive-card::before,
+#contact-form::before,
+#calculator-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 45%, rgba(0, 255, 65, 0.16) 50%, transparent 55%);
+    transform: translateY(-100%);
+    animation: scan 8s linear infinite;
+    pointer-events: none;
+}
+
+.converter-controls {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.converter-input,
+.converter-select {
+    padding: 10px;
+    background: var(--bg-dark);
+    color: var(--primary-green);
+    border: 2px solid var(--primary-green);
+    border-radius: 4px;
+}
+
+.converter-input {
+    flex: 1;
+    min-width: 120px;
+}
+
+.converter-arrow {
+    color: var(--primary-green);
+    font-weight: bold;
+    align-self: center;
+    text-shadow: 0 0 12px var(--primary-green);
+}
+
+.converter-button {
+    background: var(--primary-green);
+    color: var(--bg-dark);
+    border-color: var(--primary-green);
+}
+
+.converter-result,
+.name-parts,
+.photo-preview {
+    margin-top: 10px;
+    color: var(--secondary-pink);
+    text-shadow: 0 0 8px rgba(255, 0, 255, 0.5);
+}
+
+.converter-result_error {
+    color: #ff6b6b;
+}
+
+textarea {
+    max-width: 100%;
+    resize: vertical;
+    min-height: 120px;
+    max-height: 420px;
+}
+
+button,
+.button,
+nav a,
+.project-card,
+figure img {
+    filter: drop-shadow(0 0 4px rgba(0, 255, 65, 0.28));
+}
+
+footer::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 8px 0;
+    height: 12px;
+    background: repeating-linear-gradient(
+        90deg,
+        transparent 0 8px,
+        rgba(0, 255, 65, 0.7) 8px 12px,
+        transparent 12px 18px,
+        rgba(255, 0, 255, 0.65) 18px 22px
+    );
+    animation: move 1.6s steps(8, end) infinite;
+    pointer-events: none;
+}

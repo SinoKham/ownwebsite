@@ -79,7 +79,25 @@ export const dateUtils = {
 };
 
 export const validators = {
-    isEmail: (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email),
+    isEmail: (email) => {
+        const normalizedEmail = String(email).trim();
+        if (normalizedEmail.length === 0 || normalizedEmail.length > 254) return false;
+        if (normalizedEmail.includes('..')) return false;
+
+        const parts = normalizedEmail.split('@');
+        if (parts.length !== 2) return false;
+
+        const [localPart, domain] = parts;
+        if (!localPart || !domain) return false;
+        if (localPart.startsWith('.') || localPart.endsWith('.')) return false;
+        if (domain.startsWith('.') || domain.endsWith('.')) return false;
+        if (!/^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+$/.test(localPart)) return false;
+
+        const domainParts = domain.split('.');
+        if (domainParts.length < 2 || domainParts.at(-1).length < 2) return false;
+
+        return domainParts.every((part) => /^[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?$/.test(part));
+    },
     
     isPhone: (phone) => /^(\+7|7|8)?(\d{10})$/.test(phone.replace(/[-\s()]/g, '')),
     

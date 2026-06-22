@@ -12,12 +12,11 @@ export class ContactsPage extends BasePage {
     }
 
     initContactForm() {
-        const main = document.querySelector('main');
-        if (main && main.querySelector('form')) {
-            const formContainer = main.querySelector('form').parentElement;
-            const contactForm = new ContactForm();
-            contactForm.mount(formContainer);
-        }
+        const formRoot = document.querySelector('#contact-form-root');
+        if (!formRoot) return;
+
+        const contactForm = new ContactForm();
+        contactForm.mount(formRoot);
     }
 }
 

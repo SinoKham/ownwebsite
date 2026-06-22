@@ -1,14 +1,20 @@
 export class CurrencyConverter {
     constructor(exchangeRates = {}) {
         this.exchangeRates = {
-            'USD': 1,
-            'RUB': 90,
-            'EUR': 0.92,
-            'GBP': 0.79,
-            'CNY': 7.24,
-            'JPY': 149.50,
+            USD: 1,
+            RUB: 90,
+            EUR: 0.92,
+            GBP: 0.79,
+            CNY: 7.24,
+            JPY: 149.50,
             ...exchangeRates
         };
+        this.root = null;
+        this.amountInput = null;
+        this.fromSelect = null;
+        this.toSelect = null;
+        this.resultEl = null;
+        this.button = null;
     }
 
     convert = (amount, fromCurrency, toCurrency) => {
@@ -22,99 +28,106 @@ export class CurrencyConverter {
 
     getCurrencies = () => Object.keys(this.exchangeRates)
 
-    render = () => {
-        const currencies = this.getCurrencies();
-        const options = currencies.map(c => `<option>${c}</option>`).join('');
+    createCurrencySelect = (defaultCurrency) => {
+        const select = document.createElement('select');
+        select.className = 'converter-select';
 
-        return `
-            <section id="currency-converter" style="
-                margin-top: 40px;
-                padding: 20px;
-                background: var(--card-bg);
-                border: 2px solid var(--primary-green);
-                border-radius: 8px;
-            ">
-                <h2>Конвертер валют</h2>
-                <div style="display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap;">
-                    <input type="number" id="converter-amount" placeholder="Сумма" value="1" style="
-                        padding: 10px;
-                        background: var(--bg-dark);
-                        color: var(--primary-green);
-                        border: 2px solid var(--primary-green);
-                        border-radius: 4px;
-                    ">
-                    <select id="converter-from" style="
-                        padding: 10px;
-                        background: var(--bg-dark);
-                        color: var(--primary-green);
-                        border: 2px solid var(--primary-green);
-                        border-radius: 4px;
-                    ">
-                        ${options}
-                    </select>
-                    <span style="color: var(--primary-green); font-weight: bold; align-self: center;">→</span>
-                    <select id="converter-to" style="
-                        padding: 10px;
-                        background: var(--bg-dark);
-                        color: var(--primary-green);
-                        border: 2px solid var(--primary-green);
-                        border-radius: 4px;
-                    ">
-                        ${options}
-                    </select>
-                    <button id="converter-btn" style="
-                        padding: 10px 20px;
-                        background: var(--primary-green);
-                        color: var(--bg-dark);
-                        border: none;
-                        border-radius: 4px;
-                        cursor: pointer;
-                        font-weight: bold;
-                    ">Конвертировать</button>
-                </div>
-                <div id="converter-result" style="margin-top: 20px; font-size: 18px; color: var(--secondary-pink);"></div>
-            </section>
-        `;
+        this.getCurrencies().forEach((currency) => {
+            const option = document.createElement('option');
+            option.value = currency;
+            option.textContent = currency;
+            option.selected = currency === defaultCurrency;
+            select.appendChild(option);
+        });
+
+        return select;
+    }
+
+    createElement = () => {
+        const section = document.createElement('section');
+        section.id = 'currency-converter';
+        section.className = 'interactive-card currency-converter';
+
+        const title = document.createElement('h2');
+        title.textContent = 'Конвертер валют';
+
+        const controls = document.createElement('div');
+        controls.className = 'converter-controls';
+
+        this.amountInput = document.createElement('input');
+        this.amountInput.type = 'text';
+        this.amountInput.inputMode = 'decimal';
+        this.amountInput.placeholder = 'Сумма';
+        this.amountInput.value = '1';
+        this.amountInput.className = 'converter-input';
+        this.amountInput.setAttribute('aria-label', 'Сумма для конвертации');
+
+        this.fromSelect = this.createCurrencySelect('USD');
+        this.fromSelect.setAttribute('aria-label', 'Исходная валюта');
+
+        const arrow = document.createElement('span');
+        arrow.className = 'converter-arrow';
+        arrow.textContent = '→';
+
+        this.toSelect = this.createCurrencySelect('RUB');
+        this.toSelect.setAttribute('aria-label', 'Целевая валюта');
+
+        this.button = document.createElement('button');
+        this.button.type = 'button';
+        this.button.className = 'converter-button';
+        this.button.textContent = 'Конвертировать';
+
+        this.resultEl = document.createElement('div');
+        this.resultEl.className = 'converter-result';
+        this.resultEl.setAttribute('aria-live', 'polite');
+
+        controls.append(this.amountInput, this.fromSelect, arrow, this.toSelect, this.button);
+        section.append(title, controls, this.resultEl);
+        this.root = section;
+        return section;
     }
 
     mount = (container) => {
-        if (typeof container === 'string') {
-            container = document.querySelector(container);
-        }
+        const target = typeof container === 'string' ? document.querySelector(container) : container;
+        if (!target) return;
 
-        if (!container) return;
-
-        container.innerHTML = this.render();
+        target.replaceChildren(this.createElement());
         this.setupEventListeners();
+        this.performConversion();
     }
 
     setupEventListeners = () => {
-        const btn = document.getElementById('converter-btn');
-        if (btn) {
-            btn.addEventListener('click', this.performConversion);
-        }
-
-        const amountInput = document.getElementById('converter-amount');
-        if (amountInput) {
-            amountInput.addEventListener('keypress', (e) => {
-                if (e.key === 'Enter') {
-                    this.performConversion();
-                }
-            });
-        }
+        this.button.addEventListener('click', this.performConversion);
+        this.amountInput.addEventListener('input', this.performConversion);
+        this.amountInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') this.performConversion();
+        });
+        this.fromSelect.addEventListener('change', this.performConversion);
+        this.toSelect.addEventListener('change', this.performConversion);
     }
 
+    getAmount = () => {
+        const value = this.amountInput.value.trim().replace(',', '.');
+        const isDecimalNumber = /^(?:\d+|\d+\.\d+|\.\d+)$/.test(value);
+
+        if (!isDecimalNumber) return null;
+
+        const amount = Number(value);
+        return Number.isFinite(amount) && amount > 0 ? amount : null;
+    }
     performConversion = () => {
-        const amount = parseFloat(document.getElementById('converter-amount').value) || 0;
-        const from = document.getElementById('converter-from').value;
-        const to = document.getElementById('converter-to').value;
-
-        const result = this.convert(amount, from, to);
-        const resultDiv = document.getElementById('converter-result');
-
-        if (resultDiv) {
-            resultDiv.textContent = result ? `${amount} ${from} = ${result} ${to}` : 'Ошибка конверсии';
+        const amount = this.getAmount();
+        if (amount === null) {
+            this.resultEl.textContent = 'Введите корректную положительную сумму';
+            this.resultEl.classList.add('converter-result_error');
+            return;
         }
+
+        const from = this.fromSelect.value;
+        const to = this.toSelect.value;
+        const result = this.convert(amount, from, to);
+        this.resultEl.classList.remove('converter-result_error');
+        this.resultEl.textContent = result ? `${amount} ${from} = ${result} ${to}` : 'Ошибка конверсии';
     }
 }
 
